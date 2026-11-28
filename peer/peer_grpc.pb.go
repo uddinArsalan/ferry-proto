@@ -20,9 +20,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PeerService_RegisterPeer_FullMethodName = "/registry.proto.peer.PeerService/RegisterPeer"
-	PeerService_GetPeers_FullMethodName     = "/registry.proto.peer.PeerService/GetPeers"
-	PeerService_GetPeer_FullMethodName      = "/registry.proto.peer.PeerService/GetPeer"
+	PeerService_RegisterPeer_FullMethodName        = "/registry.proto.peer.PeerService/RegisterPeer"
+	PeerService_GetPeers_FullMethodName            = "/registry.proto.peer.PeerService/GetPeers"
+	PeerService_GetPeer_FullMethodName             = "/registry.proto.peer.PeerService/GetPeer"
+	PeerService_GetPeerByUserPeerID_FullMethodName = "/registry.proto.peer.PeerService/GetPeerByUserPeerID"
 )
 
 // PeerServiceClient is the client API for PeerService service.
@@ -32,6 +33,7 @@ type PeerServiceClient interface {
 	RegisterPeer(ctx context.Context, in *RegisterPeerRequest, opts ...grpc.CallOption) (*PeerID, error)
 	GetPeers(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*Peers, error)
 	GetPeer(ctx context.Context, in *GetPeerRequest, opts ...grpc.CallOption) (*Peer, error)
+	GetPeerByUserPeerID(ctx context.Context, in *GetPeerByUserPeerIDRequest, opts ...grpc.CallOption) (*Peer, error)
 }
 
 type peerServiceClient struct {
@@ -72,6 +74,16 @@ func (c *peerServiceClient) GetPeer(ctx context.Context, in *GetPeerRequest, opt
 	return out, nil
 }
 
+func (c *peerServiceClient) GetPeerByUserPeerID(ctx context.Context, in *GetPeerByUserPeerIDRequest, opts ...grpc.CallOption) (*Peer, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Peer)
+	err := c.cc.Invoke(ctx, PeerService_GetPeerByUserPeerID_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PeerServiceServer is the server API for PeerService service.
 // All implementations must embed UnimplementedPeerServiceServer
 // for forward compatibility.
@@ -79,6 +91,7 @@ type PeerServiceServer interface {
 	RegisterPeer(context.Context, *RegisterPeerRequest) (*PeerID, error)
 	GetPeers(context.Context, *emptypb.Empty) (*Peers, error)
 	GetPeer(context.Context, *GetPeerRequest) (*Peer, error)
+	GetPeerByUserPeerID(context.Context, *GetPeerByUserPeerIDRequest) (*Peer, error)
 	mustEmbedUnimplementedPeerServiceServer()
 }
 
@@ -97,6 +110,9 @@ func (UnimplementedPeerServiceServer) GetPeers(context.Context, *emptypb.Empty) 
 }
 func (UnimplementedPeerServiceServer) GetPeer(context.Context, *GetPeerRequest) (*Peer, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPeer not implemented")
+}
+func (UnimplementedPeerServiceServer) GetPeerByUserPeerID(context.Context, *GetPeerByUserPeerIDRequest) (*Peer, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPeerByUserPeerID not implemented")
 }
 func (UnimplementedPeerServiceServer) mustEmbedUnimplementedPeerServiceServer() {}
 func (UnimplementedPeerServiceServer) testEmbeddedByValue()                     {}
@@ -173,6 +189,24 @@ func _PeerService_GetPeer_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PeerService_GetPeerByUserPeerID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPeerByUserPeerIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PeerServiceServer).GetPeerByUserPeerID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PeerService_GetPeerByUserPeerID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PeerServiceServer).GetPeerByUserPeerID(ctx, req.(*GetPeerByUserPeerIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PeerService_ServiceDesc is the grpc.ServiceDesc for PeerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -191,6 +225,10 @@ var PeerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPeer",
 			Handler:    _PeerService_GetPeer_Handler,
+		},
+		{
+			MethodName: "GetPeerByUserPeerID",
+			Handler:    _PeerService_GetPeerByUserPeerID_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -11,6 +11,7 @@ service PeerService {
   rpc RegisterPeer(RegisterPeerRequest) returns (PeerID);
   rpc GetPeers(google.protobuf.Empty) returns (Peers); // return all peers belonging to user
   rpc GetPeer(GetPeerRequest) returns (Peer);
+  rpc GetPeerByUserPeerID(GetPeerByUserPeerIDRequest) returns (Peer);
 }
 
 message GetPeerRequest {
@@ -44,4 +45,9 @@ message Peer {
 
 message Peers {
   repeated Peer peers = 1;
+}
+
+message GetPeerByUserPeerIDRequest {
+  string peer_id = 1;
+  int64 user_id = 2;
 }
