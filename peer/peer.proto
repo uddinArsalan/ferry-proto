@@ -34,11 +34,12 @@ message PeerID {
 
 message Peer {
   int64 id = 1;
-  string name = 2;
-  string address = 3;
-  uint32 port = 4;
-  string peer_id = 5;
-  google.protobuf.Timestamp last_seen = 6;
+  int64 user_id = 2;
+  string name = 3;
+  string address = 4;
+  uint32 port = 5;
+  string peer_id = 6;
+  google.protobuf.Timestamp last_seen = 7;
 }
 
 message Peers {
