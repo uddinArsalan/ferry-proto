@@ -20,10 +20,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PeerService_RegisterPeer_FullMethodName        = "/registry.proto.peer.PeerService/RegisterPeer"
-	PeerService_GetPeers_FullMethodName            = "/registry.proto.peer.PeerService/GetPeers"
-	PeerService_GetPeer_FullMethodName             = "/registry.proto.peer.PeerService/GetPeer"
-	PeerService_GetPeerByUserPeerID_FullMethodName = "/registry.proto.peer.PeerService/GetPeerByUserPeerID"
+	PeerService_RegisterPeer_FullMethodName       = "/registry.proto.peer.PeerService/RegisterPeer"
+	PeerService_GetPeers_FullMethodName           = "/registry.proto.peer.PeerService/GetPeers"
+	PeerService_GetPeer_FullMethodName            = "/registry.proto.peer.PeerService/GetPeer"
+	PeerService_CheckPeerOwnership_FullMethodName = "/registry.proto.peer.PeerService/CheckPeerOwnership"
 )
 
 // PeerServiceClient is the client API for PeerService service.
@@ -33,7 +33,7 @@ type PeerServiceClient interface {
 	RegisterPeer(ctx context.Context, in *RegisterPeerRequest, opts ...grpc.CallOption) (*PeerID, error)
 	GetPeers(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*Peers, error)
 	GetPeer(ctx context.Context, in *GetPeerRequest, opts ...grpc.CallOption) (*Peer, error)
-	GetPeerByUserPeerID(ctx context.Context, in *GetPeerByUserPeerIDRequest, opts ...grpc.CallOption) (*Peer, error)
+	CheckPeerOwnership(ctx context.Context, in *CheckPeerOwnershipRequest, opts ...grpc.CallOption) (*Peer, error)
 }
 
 type peerServiceClient struct {
@@ -74,10 +74,10 @@ func (c *peerServiceClient) GetPeer(ctx context.Context, in *GetPeerRequest, opt
 	return out, nil
 }
 
-func (c *peerServiceClient) GetPeerByUserPeerID(ctx context.Context, in *GetPeerByUserPeerIDRequest, opts ...grpc.CallOption) (*Peer, error) {
+func (c *peerServiceClient) CheckPeerOwnership(ctx context.Context, in *CheckPeerOwnershipRequest, opts ...grpc.CallOption) (*Peer, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Peer)
-	err := c.cc.Invoke(ctx, PeerService_GetPeerByUserPeerID_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, PeerService_CheckPeerOwnership_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -91,7 +91,7 @@ type PeerServiceServer interface {
 	RegisterPeer(context.Context, *RegisterPeerRequest) (*PeerID, error)
 	GetPeers(context.Context, *emptypb.Empty) (*Peers, error)
 	GetPeer(context.Context, *GetPeerRequest) (*Peer, error)
-	GetPeerByUserPeerID(context.Context, *GetPeerByUserPeerIDRequest) (*Peer, error)
+	CheckPeerOwnership(context.Context, *CheckPeerOwnershipRequest) (*Peer, error)
 	mustEmbedUnimplementedPeerServiceServer()
 }
 
@@ -111,8 +111,8 @@ func (UnimplementedPeerServiceServer) GetPeers(context.Context, *emptypb.Empty) 
 func (UnimplementedPeerServiceServer) GetPeer(context.Context, *GetPeerRequest) (*Peer, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPeer not implemented")
 }
-func (UnimplementedPeerServiceServer) GetPeerByUserPeerID(context.Context, *GetPeerByUserPeerIDRequest) (*Peer, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPeerByUserPeerID not implemented")
+func (UnimplementedPeerServiceServer) CheckPeerOwnership(context.Context, *CheckPeerOwnershipRequest) (*Peer, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckPeerOwnership not implemented")
 }
 func (UnimplementedPeerServiceServer) mustEmbedUnimplementedPeerServiceServer() {}
 func (UnimplementedPeerServiceServer) testEmbeddedByValue()                     {}
@@ -189,20 +189,20 @@ func _PeerService_GetPeer_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
-func _PeerService_GetPeerByUserPeerID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetPeerByUserPeerIDRequest)
+func _PeerService_CheckPeerOwnership_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckPeerOwnershipRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(PeerServiceServer).GetPeerByUserPeerID(ctx, in)
+		return srv.(PeerServiceServer).CheckPeerOwnership(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: PeerService_GetPeerByUserPeerID_FullMethodName,
+		FullMethod: PeerService_CheckPeerOwnership_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PeerServiceServer).GetPeerByUserPeerID(ctx, req.(*GetPeerByUserPeerIDRequest))
+		return srv.(PeerServiceServer).CheckPeerOwnership(ctx, req.(*CheckPeerOwnershipRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -227,8 +227,8 @@ var PeerService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _PeerService_GetPeer_Handler,
 		},
 		{
-			MethodName: "GetPeerByUserPeerID",
-			Handler:    _PeerService_GetPeerByUserPeerID_Handler,
+			MethodName: "CheckPeerOwnership",
+			Handler:    _PeerService_CheckPeerOwnership_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

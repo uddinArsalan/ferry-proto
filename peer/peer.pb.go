@@ -359,28 +359,27 @@ func (x *Peers) GetPeers() []*Peer {
 	return nil
 }
 
-type GetPeerByUserPeerIDRequest struct {
+type CheckPeerOwnershipRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PeerId        string                 `protobuf:"bytes,1,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
-	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetPeerByUserPeerIDRequest) Reset() {
-	*x = GetPeerByUserPeerIDRequest{}
+func (x *CheckPeerOwnershipRequest) Reset() {
+	*x = CheckPeerOwnershipRequest{}
 	mi := &file_peer_peer_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetPeerByUserPeerIDRequest) String() string {
+func (x *CheckPeerOwnershipRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetPeerByUserPeerIDRequest) ProtoMessage() {}
+func (*CheckPeerOwnershipRequest) ProtoMessage() {}
 
-func (x *GetPeerByUserPeerIDRequest) ProtoReflect() protoreflect.Message {
+func (x *CheckPeerOwnershipRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_peer_peer_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -392,23 +391,16 @@ func (x *GetPeerByUserPeerIDRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetPeerByUserPeerIDRequest.ProtoReflect.Descriptor instead.
-func (*GetPeerByUserPeerIDRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CheckPeerOwnershipRequest.ProtoReflect.Descriptor instead.
+func (*CheckPeerOwnershipRequest) Descriptor() ([]byte, []int) {
 	return file_peer_peer_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *GetPeerByUserPeerIDRequest) GetPeerId() string {
+func (x *CheckPeerOwnershipRequest) GetPeerId() string {
 	if x != nil {
 		return x.PeerId
 	}
 	return ""
-}
-
-func (x *GetPeerByUserPeerIDRequest) GetUserId() int64 {
-	if x != nil {
-		return x.UserId
-	}
-	return 0
 }
 
 var File_peer_peer_proto protoreflect.FileDescriptor
@@ -436,15 +428,14 @@ const file_peer_peer_proto_rawDesc = "" +
 	"\apeer_id\x18\x06 \x01(\tR\x06peerId\x127\n" +
 	"\tlast_seen\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\blastSeen\"8\n" +
 	"\x05Peers\x12/\n" +
-	"\x05peers\x18\x01 \x03(\v2\x19.registry.proto.peer.PeerR\x05peers\"N\n" +
-	"\x1aGetPeerByUserPeerIDRequest\x12\x17\n" +
-	"\apeer_id\x18\x01 \x01(\tR\x06peerId\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\x03R\x06userId2\xd2\x02\n" +
+	"\x05peers\x18\x01 \x03(\v2\x19.registry.proto.peer.PeerR\x05peers\"4\n" +
+	"\x19CheckPeerOwnershipRequest\x12\x17\n" +
+	"\apeer_id\x18\x01 \x01(\tR\x06peerId2\xd0\x02\n" +
 	"\vPeerService\x12U\n" +
 	"\fRegisterPeer\x12(.registry.proto.peer.RegisterPeerRequest\x1a\x1b.registry.proto.peer.PeerID\x12>\n" +
 	"\bGetPeers\x12\x16.google.protobuf.Empty\x1a\x1a.registry.proto.peer.Peers\x12I\n" +
-	"\aGetPeer\x12#.registry.proto.peer.GetPeerRequest\x1a\x19.registry.proto.peer.Peer\x12a\n" +
-	"\x13GetPeerByUserPeerID\x12/.registry.proto.peer.GetPeerByUserPeerIDRequest\x1a\x19.registry.proto.peer.PeerB*Z(github.com/uddinArsalan/ferry-proto/peerb\x06proto3"
+	"\aGetPeer\x12#.registry.proto.peer.GetPeerRequest\x1a\x19.registry.proto.peer.Peer\x12_\n" +
+	"\x12CheckPeerOwnership\x12..registry.proto.peer.CheckPeerOwnershipRequest\x1a\x19.registry.proto.peer.PeerB*Z(github.com/uddinArsalan/ferry-proto/peerb\x06proto3"
 
 var (
 	file_peer_peer_proto_rawDescOnce sync.Once
@@ -460,15 +451,15 @@ func file_peer_peer_proto_rawDescGZIP() []byte {
 
 var file_peer_peer_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_peer_peer_proto_goTypes = []any{
-	(*GetPeerRequest)(nil),             // 0: registry.proto.peer.GetPeerRequest
-	(*RegisterPeerRequest)(nil),        // 1: registry.proto.peer.RegisterPeerRequest
-	(*GetPeerResponse)(nil),            // 2: registry.proto.peer.GetPeerResponse
-	(*PeerID)(nil),                     // 3: registry.proto.peer.PeerID
-	(*Peer)(nil),                       // 4: registry.proto.peer.Peer
-	(*Peers)(nil),                      // 5: registry.proto.peer.Peers
-	(*GetPeerByUserPeerIDRequest)(nil), // 6: registry.proto.peer.GetPeerByUserPeerIDRequest
-	(*timestamppb.Timestamp)(nil),      // 7: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),              // 8: google.protobuf.Empty
+	(*GetPeerRequest)(nil),            // 0: registry.proto.peer.GetPeerRequest
+	(*RegisterPeerRequest)(nil),       // 1: registry.proto.peer.RegisterPeerRequest
+	(*GetPeerResponse)(nil),           // 2: registry.proto.peer.GetPeerResponse
+	(*PeerID)(nil),                    // 3: registry.proto.peer.PeerID
+	(*Peer)(nil),                      // 4: registry.proto.peer.Peer
+	(*Peers)(nil),                     // 5: registry.proto.peer.Peers
+	(*CheckPeerOwnershipRequest)(nil), // 6: registry.proto.peer.CheckPeerOwnershipRequest
+	(*timestamppb.Timestamp)(nil),     // 7: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),             // 8: google.protobuf.Empty
 }
 var file_peer_peer_proto_depIdxs = []int32{
 	7, // 0: registry.proto.peer.Peer.last_seen:type_name -> google.protobuf.Timestamp
@@ -476,11 +467,11 @@ var file_peer_peer_proto_depIdxs = []int32{
 	1, // 2: registry.proto.peer.PeerService.RegisterPeer:input_type -> registry.proto.peer.RegisterPeerRequest
 	8, // 3: registry.proto.peer.PeerService.GetPeers:input_type -> google.protobuf.Empty
 	0, // 4: registry.proto.peer.PeerService.GetPeer:input_type -> registry.proto.peer.GetPeerRequest
-	6, // 5: registry.proto.peer.PeerService.GetPeerByUserPeerID:input_type -> registry.proto.peer.GetPeerByUserPeerIDRequest
+	6, // 5: registry.proto.peer.PeerService.CheckPeerOwnership:input_type -> registry.proto.peer.CheckPeerOwnershipRequest
 	3, // 6: registry.proto.peer.PeerService.RegisterPeer:output_type -> registry.proto.peer.PeerID
 	5, // 7: registry.proto.peer.PeerService.GetPeers:output_type -> registry.proto.peer.Peers
 	4, // 8: registry.proto.peer.PeerService.GetPeer:output_type -> registry.proto.peer.Peer
-	4, // 9: registry.proto.peer.PeerService.GetPeerByUserPeerID:output_type -> registry.proto.peer.Peer
+	4, // 9: registry.proto.peer.PeerService.CheckPeerOwnership:output_type -> registry.proto.peer.Peer
 	6, // [6:10] is the sub-list for method output_type
 	2, // [2:6] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
