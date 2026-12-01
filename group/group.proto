@@ -53,7 +53,8 @@ service GroupService {
 
 message RespondToJoinReqRequest {
   int64 request_id = 1;
-  action action = 2;
+  string peer_id = 2;
+  action action = 3;
 }
 
 enum action {

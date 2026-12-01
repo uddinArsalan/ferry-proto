@@ -220,7 +220,8 @@ func (PeerRole) EnumDescriptor() ([]byte, []int) {
 type RespondToJoinReqRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RequestId     int64                  `protobuf:"varint,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	Action        Action                 `protobuf:"varint,2,opt,name=action,proto3,enum=registry.proto.group.Action" json:"action,omitempty"`
+	PeerId        string                 `protobuf:"bytes,2,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
+	Action        Action                 `protobuf:"varint,3,opt,name=action,proto3,enum=registry.proto.group.Action" json:"action,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -260,6 +261,13 @@ func (x *RespondToJoinReqRequest) GetRequestId() int64 {
 		return x.RequestId
 	}
 	return 0
+}
+
+func (x *RespondToJoinReqRequest) GetPeerId() string {
+	if x != nil {
+		return x.PeerId
+	}
+	return ""
 }
 
 func (x *RespondToJoinReqRequest) GetAction() Action {
@@ -1498,11 +1506,12 @@ var File_group_group_proto protoreflect.FileDescriptor
 
 const file_group_group_proto_rawDesc = "" +
 	"\n" +
-	"\x11group/group.proto\x12\x14registry.proto.group\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x0fpeer/peer.proto\"n\n" +
+	"\x11group/group.proto\x12\x14registry.proto.group\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x0fpeer/peer.proto\"\x87\x01\n" +
 	"\x17RespondToJoinReqRequest\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x01 \x01(\x03R\trequestId\x124\n" +
-	"\x06action\x18\x02 \x01(\x0e2\x1c.registry.proto.group.actionR\x06action\"i\n" +
+	"request_id\x18\x01 \x01(\x03R\trequestId\x12\x17\n" +
+	"\apeer_id\x18\x02 \x01(\tR\x06peerId\x124\n" +
+	"\x06action\x18\x03 \x01(\x0e2\x1c.registry.proto.group.actionR\x06action\"i\n" +
 	"\x10SnapshotResponse\x12\x17\n" +
 	"\apeer_id\x18\x01 \x01(\tR\x06peerId\x12<\n" +
 	"\x06groups\x18\x02 \x03(\v2$.registry.proto.group.GroupWithPeersR\x06groups\"\xb9\x01\n" +
