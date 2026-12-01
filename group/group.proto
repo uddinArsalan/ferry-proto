@@ -19,11 +19,11 @@ service GroupService {
 
   rpc CreateGroupPeerMembership(CreateGroupPeerMembershipRequest) returns (google.protobuf.Empty);
 
-  rpc GetGroupPeerMembership(GetGroupPeerMembershipRequest) returns (GetGroupPeerMembershipResponse);
+  // rpc GetGroupPeerMembership(GetGroupPeerMembershipRequest) returns (GetGroupPeerMembershipResponse);
 
   rpc GetJoinRequest(GetJoinReq) returns (GetJoinRequestResponse);
   rpc CreateJoinRequest(CreateJoin) returns (google.protobuf.Empty); // create join req (invite/join)
-  rpc UpdateJoinRequestStatus(UpdateJoin) returns (google.protobuf.Empty); // update join req (invite/join) status
+  // rpc UpdateJoinRequestStatus(UpdateJoin) returns (google.protobuf.Empty); // update join req (invite/join) status
 
   // Invitations received by a peer
   rpc GetAllPendingInvites(GetAllPendingRequest) returns (PendingInviteResponse);
@@ -44,9 +44,21 @@ service GroupService {
   rpc GetGroupPendingJoinRequestsBySender(GetGroupPendingRequest) returns (GetJoinRequestResponse);
 
   // get group -> owner peer id
-  rpc GetGroupOwnerPeerID(GetGroupRequest) returns (registry.proto.peer.GetPeerResponse);
+  // rpc GetGroupOwnerPeerID(GetGroupRequest) returns (registry.proto.peer.GetPeerResponse);
 
   rpc GetPeerSyncSnapshot(registry.proto.peer.GetPeerRequest) returns (SnapshotResponse);
+
+  rpc RespondToJoinRequest(RespondToJoinReqRequest) returns (google.protobuf.Empty);
+}
+
+message RespondToJoinReqRequest {
+  int64 request_id = 1;
+  action action = 2;
+}
+
+enum action {
+  ACCEPT = 0;
+  REJECT = 1;
 }
 
 message SnapshotResponse {

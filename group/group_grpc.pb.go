@@ -26,18 +26,16 @@ const (
 	GroupService_GetGroups_FullMethodName                           = "/registry.proto.group.GroupService/GetGroups"
 	GroupService_GetGroup_FullMethodName                            = "/registry.proto.group.GroupService/GetGroup"
 	GroupService_CreateGroupPeerMembership_FullMethodName           = "/registry.proto.group.GroupService/CreateGroupPeerMembership"
-	GroupService_GetGroupPeerMembership_FullMethodName              = "/registry.proto.group.GroupService/GetGroupPeerMembership"
 	GroupService_GetJoinRequest_FullMethodName                      = "/registry.proto.group.GroupService/GetJoinRequest"
 	GroupService_CreateJoinRequest_FullMethodName                   = "/registry.proto.group.GroupService/CreateJoinRequest"
-	GroupService_UpdateJoinRequestStatus_FullMethodName             = "/registry.proto.group.GroupService/UpdateJoinRequestStatus"
 	GroupService_GetAllPendingInvites_FullMethodName                = "/registry.proto.group.GroupService/GetAllPendingInvites"
 	GroupService_GetGroupPendingInvite_FullMethodName               = "/registry.proto.group.GroupService/GetGroupPendingInvite"
 	GroupService_GetAllPendingJoinRequestsForOwner_FullMethodName   = "/registry.proto.group.GroupService/GetAllPendingJoinRequestsForOwner"
 	GroupService_GetGroupPendingJoinRequestsForOwner_FullMethodName = "/registry.proto.group.GroupService/GetGroupPendingJoinRequestsForOwner"
 	GroupService_GetAllPendingJoinRequestsBySender_FullMethodName   = "/registry.proto.group.GroupService/GetAllPendingJoinRequestsBySender"
 	GroupService_GetGroupPendingJoinRequestsBySender_FullMethodName = "/registry.proto.group.GroupService/GetGroupPendingJoinRequestsBySender"
-	GroupService_GetGroupOwnerPeerID_FullMethodName                 = "/registry.proto.group.GroupService/GetGroupOwnerPeerID"
 	GroupService_GetPeerSyncSnapshot_FullMethodName                 = "/registry.proto.group.GroupService/GetPeerSyncSnapshot"
+	GroupService_RespondToJoinRequest_FullMethodName                = "/registry.proto.group.GroupService/RespondToJoinRequest"
 )
 
 // GroupServiceClient is the client API for GroupService service.
@@ -49,10 +47,8 @@ type GroupServiceClient interface {
 	GetGroups(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*Groups, error)
 	GetGroup(ctx context.Context, in *GetGroupRequest, opts ...grpc.CallOption) (*Group, error)
 	CreateGroupPeerMembership(ctx context.Context, in *CreateGroupPeerMembershipRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	GetGroupPeerMembership(ctx context.Context, in *GetGroupPeerMembershipRequest, opts ...grpc.CallOption) (*GetGroupPeerMembershipResponse, error)
 	GetJoinRequest(ctx context.Context, in *GetJoinReq, opts ...grpc.CallOption) (*GetJoinRequestResponse, error)
 	CreateJoinRequest(ctx context.Context, in *CreateJoin, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	UpdateJoinRequestStatus(ctx context.Context, in *UpdateJoin, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Invitations received by a peer
 	GetAllPendingInvites(ctx context.Context, in *GetAllPendingRequest, opts ...grpc.CallOption) (*PendingInviteResponse, error)
 	// Invitations recieved by a peer for a group (at most 1, since only owner is allowed to do one pending at a time)
@@ -65,9 +61,8 @@ type GroupServiceClient interface {
 	GetAllPendingJoinRequestsBySender(ctx context.Context, in *GetAllPendingRequest, opts ...grpc.CallOption) (*PendingJoinResponse, error)
 	// Join requests sent by the peer for a particular group
 	GetGroupPendingJoinRequestsBySender(ctx context.Context, in *GetGroupPendingRequest, opts ...grpc.CallOption) (*GetJoinRequestResponse, error)
-	// get group -> owner peer id
-	GetGroupOwnerPeerID(ctx context.Context, in *GetGroupRequest, opts ...grpc.CallOption) (*peer.GetPeerResponse, error)
 	GetPeerSyncSnapshot(ctx context.Context, in *peer.GetPeerRequest, opts ...grpc.CallOption) (*SnapshotResponse, error)
+	RespondToJoinRequest(ctx context.Context, in *RespondToJoinReqRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type groupServiceClient struct {
@@ -128,16 +123,6 @@ func (c *groupServiceClient) CreateGroupPeerMembership(ctx context.Context, in *
 	return out, nil
 }
 
-func (c *groupServiceClient) GetGroupPeerMembership(ctx context.Context, in *GetGroupPeerMembershipRequest, opts ...grpc.CallOption) (*GetGroupPeerMembershipResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetGroupPeerMembershipResponse)
-	err := c.cc.Invoke(ctx, GroupService_GetGroupPeerMembership_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *groupServiceClient) GetJoinRequest(ctx context.Context, in *GetJoinReq, opts ...grpc.CallOption) (*GetJoinRequestResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetJoinRequestResponse)
@@ -152,16 +137,6 @@ func (c *groupServiceClient) CreateJoinRequest(ctx context.Context, in *CreateJo
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, GroupService_CreateJoinRequest_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *groupServiceClient) UpdateJoinRequestStatus(ctx context.Context, in *UpdateJoin, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, GroupService_UpdateJoinRequestStatus_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -228,20 +203,20 @@ func (c *groupServiceClient) GetGroupPendingJoinRequestsBySender(ctx context.Con
 	return out, nil
 }
 
-func (c *groupServiceClient) GetGroupOwnerPeerID(ctx context.Context, in *GetGroupRequest, opts ...grpc.CallOption) (*peer.GetPeerResponse, error) {
+func (c *groupServiceClient) GetPeerSyncSnapshot(ctx context.Context, in *peer.GetPeerRequest, opts ...grpc.CallOption) (*SnapshotResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(peer.GetPeerResponse)
-	err := c.cc.Invoke(ctx, GroupService_GetGroupOwnerPeerID_FullMethodName, in, out, cOpts...)
+	out := new(SnapshotResponse)
+	err := c.cc.Invoke(ctx, GroupService_GetPeerSyncSnapshot_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *groupServiceClient) GetPeerSyncSnapshot(ctx context.Context, in *peer.GetPeerRequest, opts ...grpc.CallOption) (*SnapshotResponse, error) {
+func (c *groupServiceClient) RespondToJoinRequest(ctx context.Context, in *RespondToJoinReqRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SnapshotResponse)
-	err := c.cc.Invoke(ctx, GroupService_GetPeerSyncSnapshot_FullMethodName, in, out, cOpts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, GroupService_RespondToJoinRequest_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -257,10 +232,8 @@ type GroupServiceServer interface {
 	GetGroups(context.Context, *emptypb.Empty) (*Groups, error)
 	GetGroup(context.Context, *GetGroupRequest) (*Group, error)
 	CreateGroupPeerMembership(context.Context, *CreateGroupPeerMembershipRequest) (*emptypb.Empty, error)
-	GetGroupPeerMembership(context.Context, *GetGroupPeerMembershipRequest) (*GetGroupPeerMembershipResponse, error)
 	GetJoinRequest(context.Context, *GetJoinReq) (*GetJoinRequestResponse, error)
 	CreateJoinRequest(context.Context, *CreateJoin) (*emptypb.Empty, error)
-	UpdateJoinRequestStatus(context.Context, *UpdateJoin) (*emptypb.Empty, error)
 	// Invitations received by a peer
 	GetAllPendingInvites(context.Context, *GetAllPendingRequest) (*PendingInviteResponse, error)
 	// Invitations recieved by a peer for a group (at most 1, since only owner is allowed to do one pending at a time)
@@ -273,9 +246,8 @@ type GroupServiceServer interface {
 	GetAllPendingJoinRequestsBySender(context.Context, *GetAllPendingRequest) (*PendingJoinResponse, error)
 	// Join requests sent by the peer for a particular group
 	GetGroupPendingJoinRequestsBySender(context.Context, *GetGroupPendingRequest) (*GetJoinRequestResponse, error)
-	// get group -> owner peer id
-	GetGroupOwnerPeerID(context.Context, *GetGroupRequest) (*peer.GetPeerResponse, error)
 	GetPeerSyncSnapshot(context.Context, *peer.GetPeerRequest) (*SnapshotResponse, error)
+	RespondToJoinRequest(context.Context, *RespondToJoinReqRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedGroupServiceServer()
 }
 
@@ -301,17 +273,11 @@ func (UnimplementedGroupServiceServer) GetGroup(context.Context, *GetGroupReques
 func (UnimplementedGroupServiceServer) CreateGroupPeerMembership(context.Context, *CreateGroupPeerMembershipRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateGroupPeerMembership not implemented")
 }
-func (UnimplementedGroupServiceServer) GetGroupPeerMembership(context.Context, *GetGroupPeerMembershipRequest) (*GetGroupPeerMembershipResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetGroupPeerMembership not implemented")
-}
 func (UnimplementedGroupServiceServer) GetJoinRequest(context.Context, *GetJoinReq) (*GetJoinRequestResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetJoinRequest not implemented")
 }
 func (UnimplementedGroupServiceServer) CreateJoinRequest(context.Context, *CreateJoin) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateJoinRequest not implemented")
-}
-func (UnimplementedGroupServiceServer) UpdateJoinRequestStatus(context.Context, *UpdateJoin) (*emptypb.Empty, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateJoinRequestStatus not implemented")
 }
 func (UnimplementedGroupServiceServer) GetAllPendingInvites(context.Context, *GetAllPendingRequest) (*PendingInviteResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAllPendingInvites not implemented")
@@ -331,11 +297,11 @@ func (UnimplementedGroupServiceServer) GetAllPendingJoinRequestsBySender(context
 func (UnimplementedGroupServiceServer) GetGroupPendingJoinRequestsBySender(context.Context, *GetGroupPendingRequest) (*GetJoinRequestResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGroupPendingJoinRequestsBySender not implemented")
 }
-func (UnimplementedGroupServiceServer) GetGroupOwnerPeerID(context.Context, *GetGroupRequest) (*peer.GetPeerResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetGroupOwnerPeerID not implemented")
-}
 func (UnimplementedGroupServiceServer) GetPeerSyncSnapshot(context.Context, *peer.GetPeerRequest) (*SnapshotResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPeerSyncSnapshot not implemented")
+}
+func (UnimplementedGroupServiceServer) RespondToJoinRequest(context.Context, *RespondToJoinReqRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RespondToJoinRequest not implemented")
 }
 func (UnimplementedGroupServiceServer) mustEmbedUnimplementedGroupServiceServer() {}
 func (UnimplementedGroupServiceServer) testEmbeddedByValue()                      {}
@@ -448,24 +414,6 @@ func _GroupService_CreateGroupPeerMembership_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _GroupService_GetGroupPeerMembership_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetGroupPeerMembershipRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GroupServiceServer).GetGroupPeerMembership(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: GroupService_GetGroupPeerMembership_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GroupServiceServer).GetGroupPeerMembership(ctx, req.(*GetGroupPeerMembershipRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _GroupService_GetJoinRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetJoinReq)
 	if err := dec(in); err != nil {
@@ -498,24 +446,6 @@ func _GroupService_CreateJoinRequest_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GroupServiceServer).CreateJoinRequest(ctx, req.(*CreateJoin))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _GroupService_UpdateJoinRequestStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateJoin)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GroupServiceServer).UpdateJoinRequestStatus(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: GroupService_UpdateJoinRequestStatus_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GroupServiceServer).UpdateJoinRequestStatus(ctx, req.(*UpdateJoin))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -628,24 +558,6 @@ func _GroupService_GetGroupPendingJoinRequestsBySender_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _GroupService_GetGroupOwnerPeerID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GroupServiceServer).GetGroupOwnerPeerID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: GroupService_GetGroupOwnerPeerID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GroupServiceServer).GetGroupOwnerPeerID(ctx, req.(*GetGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _GroupService_GetPeerSyncSnapshot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(peer.GetPeerRequest)
 	if err := dec(in); err != nil {
@@ -660,6 +572,24 @@ func _GroupService_GetPeerSyncSnapshot_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GroupServiceServer).GetPeerSyncSnapshot(ctx, req.(*peer.GetPeerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GroupService_RespondToJoinRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RespondToJoinReqRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServiceServer).RespondToJoinRequest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GroupService_RespondToJoinRequest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServiceServer).RespondToJoinRequest(ctx, req.(*RespondToJoinReqRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -692,20 +622,12 @@ var GroupService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _GroupService_CreateGroupPeerMembership_Handler,
 		},
 		{
-			MethodName: "GetGroupPeerMembership",
-			Handler:    _GroupService_GetGroupPeerMembership_Handler,
-		},
-		{
 			MethodName: "GetJoinRequest",
 			Handler:    _GroupService_GetJoinRequest_Handler,
 		},
 		{
 			MethodName: "CreateJoinRequest",
 			Handler:    _GroupService_CreateJoinRequest_Handler,
-		},
-		{
-			MethodName: "UpdateJoinRequestStatus",
-			Handler:    _GroupService_UpdateJoinRequestStatus_Handler,
 		},
 		{
 			MethodName: "GetAllPendingInvites",
@@ -732,12 +654,12 @@ var GroupService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _GroupService_GetGroupPendingJoinRequestsBySender_Handler,
 		},
 		{
-			MethodName: "GetGroupOwnerPeerID",
-			Handler:    _GroupService_GetGroupOwnerPeerID_Handler,
-		},
-		{
 			MethodName: "GetPeerSyncSnapshot",
 			Handler:    _GroupService_GetPeerSyncSnapshot_Handler,
+		},
+		{
+			MethodName: "RespondToJoinRequest",
+			Handler:    _GroupService_RespondToJoinRequest_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
