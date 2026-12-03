@@ -12,6 +12,13 @@ service PeerService {
   rpc GetPeers(google.protobuf.Empty) returns (Peers); // return all peers belonging to user
   rpc GetPeer(GetPeerRequest) returns (Peer);
   rpc CheckPeerOwnership(CheckPeerOwnershipRequest) returns (Peer);
+  rpc UpdatePeerAddressAndPort(UpdatePeerRequest) returns (google.protobuf.Empty);
+}
+
+message UpdatePeerRequest {
+  string peer_id = 1;
+  string address = 2;
+  uint32 port = 3;
 }
 
 message GetPeerRequest {

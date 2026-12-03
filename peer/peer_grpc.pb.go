@@ -20,10 +20,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PeerService_RegisterPeer_FullMethodName       = "/registry.proto.peer.PeerService/RegisterPeer"
-	PeerService_GetPeers_FullMethodName           = "/registry.proto.peer.PeerService/GetPeers"
-	PeerService_GetPeer_FullMethodName            = "/registry.proto.peer.PeerService/GetPeer"
-	PeerService_CheckPeerOwnership_FullMethodName = "/registry.proto.peer.PeerService/CheckPeerOwnership"
+	PeerService_RegisterPeer_FullMethodName             = "/registry.proto.peer.PeerService/RegisterPeer"
+	PeerService_GetPeers_FullMethodName                 = "/registry.proto.peer.PeerService/GetPeers"
+	PeerService_GetPeer_FullMethodName                  = "/registry.proto.peer.PeerService/GetPeer"
+	PeerService_CheckPeerOwnership_FullMethodName       = "/registry.proto.peer.PeerService/CheckPeerOwnership"
+	PeerService_UpdatePeerAddressAndPort_FullMethodName = "/registry.proto.peer.PeerService/UpdatePeerAddressAndPort"
 )
 
 // PeerServiceClient is the client API for PeerService service.
@@ -34,6 +35,7 @@ type PeerServiceClient interface {
 	GetPeers(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*Peers, error)
 	GetPeer(ctx context.Context, in *GetPeerRequest, opts ...grpc.CallOption) (*Peer, error)
 	CheckPeerOwnership(ctx context.Context, in *CheckPeerOwnershipRequest, opts ...grpc.CallOption) (*Peer, error)
+	UpdatePeerAddressAndPort(ctx context.Context, in *UpdatePeerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type peerServiceClient struct {
@@ -84,6 +86,16 @@ func (c *peerServiceClient) CheckPeerOwnership(ctx context.Context, in *CheckPee
 	return out, nil
 }
 
+func (c *peerServiceClient) UpdatePeerAddressAndPort(ctx context.Context, in *UpdatePeerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, PeerService_UpdatePeerAddressAndPort_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PeerServiceServer is the server API for PeerService service.
 // All implementations must embed UnimplementedPeerServiceServer
 // for forward compatibility.
@@ -92,6 +104,7 @@ type PeerServiceServer interface {
 	GetPeers(context.Context, *emptypb.Empty) (*Peers, error)
 	GetPeer(context.Context, *GetPeerRequest) (*Peer, error)
 	CheckPeerOwnership(context.Context, *CheckPeerOwnershipRequest) (*Peer, error)
+	UpdatePeerAddressAndPort(context.Context, *UpdatePeerRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedPeerServiceServer()
 }
 
@@ -113,6 +126,9 @@ func (UnimplementedPeerServiceServer) GetPeer(context.Context, *GetPeerRequest) 
 }
 func (UnimplementedPeerServiceServer) CheckPeerOwnership(context.Context, *CheckPeerOwnershipRequest) (*Peer, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckPeerOwnership not implemented")
+}
+func (UnimplementedPeerServiceServer) UpdatePeerAddressAndPort(context.Context, *UpdatePeerRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdatePeerAddressAndPort not implemented")
 }
 func (UnimplementedPeerServiceServer) mustEmbedUnimplementedPeerServiceServer() {}
 func (UnimplementedPeerServiceServer) testEmbeddedByValue()                     {}
@@ -207,6 +223,24 @@ func _PeerService_CheckPeerOwnership_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PeerService_UpdatePeerAddressAndPort_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdatePeerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PeerServiceServer).UpdatePeerAddressAndPort(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PeerService_UpdatePeerAddressAndPort_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PeerServiceServer).UpdatePeerAddressAndPort(ctx, req.(*UpdatePeerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PeerService_ServiceDesc is the grpc.ServiceDesc for PeerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -229,6 +263,10 @@ var PeerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckPeerOwnership",
 			Handler:    _PeerService_CheckPeerOwnership_Handler,
+		},
+		{
+			MethodName: "UpdatePeerAddressAndPort",
+			Handler:    _PeerService_UpdatePeerAddressAndPort_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
