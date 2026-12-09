@@ -1165,66 +1165,6 @@ func (x *GetGroupRequest) GetGroupId() string {
 	return ""
 }
 
-type CreateGroupPeerMembershipRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	GroupId       string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"` // represent local peer and group ids
-	PeerId        string                 `protobuf:"bytes,2,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
-	Role          PeerRole               `protobuf:"varint,3,opt,name=role,proto3,enum=registry.proto.group.PeerRole" json:"role,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateGroupPeerMembershipRequest) Reset() {
-	*x = CreateGroupPeerMembershipRequest{}
-	mi := &file_group_group_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateGroupPeerMembershipRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateGroupPeerMembershipRequest) ProtoMessage() {}
-
-func (x *CreateGroupPeerMembershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_group_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateGroupPeerMembershipRequest.ProtoReflect.Descriptor instead.
-func (*CreateGroupPeerMembershipRequest) Descriptor() ([]byte, []int) {
-	return file_group_group_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *CreateGroupPeerMembershipRequest) GetGroupId() string {
-	if x != nil {
-		return x.GroupId
-	}
-	return ""
-}
-
-func (x *CreateGroupPeerMembershipRequest) GetPeerId() string {
-	if x != nil {
-		return x.PeerId
-	}
-	return ""
-}
-
-func (x *CreateGroupPeerMembershipRequest) GetRole() PeerRole {
-	if x != nil {
-		return x.Role
-	}
-	return PeerRole_OWNER
-}
-
 type GetGroupPeerMembershipRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	GroupId       string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"` // represent local peer and group ids
@@ -1235,7 +1175,7 @@ type GetGroupPeerMembershipRequest struct {
 
 func (x *GetGroupPeerMembershipRequest) Reset() {
 	*x = GetGroupPeerMembershipRequest{}
-	mi := &file_group_group_proto_msgTypes[16]
+	mi := &file_group_group_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1247,7 +1187,7 @@ func (x *GetGroupPeerMembershipRequest) String() string {
 func (*GetGroupPeerMembershipRequest) ProtoMessage() {}
 
 func (x *GetGroupPeerMembershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_group_proto_msgTypes[16]
+	mi := &file_group_group_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1260,7 +1200,7 @@ func (x *GetGroupPeerMembershipRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupPeerMembershipRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupPeerMembershipRequest) Descriptor() ([]byte, []int) {
-	return file_group_group_proto_rawDescGZIP(), []int{16}
+	return file_group_group_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetGroupPeerMembershipRequest) GetGroupId() string {
@@ -1289,7 +1229,7 @@ type GetGroupPeerMembershipResponse struct {
 
 func (x *GetGroupPeerMembershipResponse) Reset() {
 	*x = GetGroupPeerMembershipResponse{}
-	mi := &file_group_group_proto_msgTypes[17]
+	mi := &file_group_group_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1301,7 +1241,7 @@ func (x *GetGroupPeerMembershipResponse) String() string {
 func (*GetGroupPeerMembershipResponse) ProtoMessage() {}
 
 func (x *GetGroupPeerMembershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_group_group_proto_msgTypes[17]
+	mi := &file_group_group_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1314,7 +1254,7 @@ func (x *GetGroupPeerMembershipResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupPeerMembershipResponse.ProtoReflect.Descriptor instead.
 func (*GetGroupPeerMembershipResponse) Descriptor() ([]byte, []int) {
-	return file_group_group_proto_rawDescGZIP(), []int{17}
+	return file_group_group_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetGroupPeerMembershipResponse) GetPeerId() int64 {
@@ -1355,7 +1295,7 @@ type GroupID struct {
 
 func (x *GroupID) Reset() {
 	*x = GroupID{}
-	mi := &file_group_group_proto_msgTypes[18]
+	mi := &file_group_group_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1367,7 +1307,7 @@ func (x *GroupID) String() string {
 func (*GroupID) ProtoMessage() {}
 
 func (x *GroupID) ProtoReflect() protoreflect.Message {
-	mi := &file_group_group_proto_msgTypes[18]
+	mi := &file_group_group_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1380,7 +1320,7 @@ func (x *GroupID) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupID.ProtoReflect.Descriptor instead.
 func (*GroupID) Descriptor() ([]byte, []int) {
-	return file_group_group_proto_rawDescGZIP(), []int{18}
+	return file_group_group_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GroupID) GetId() int64 {
@@ -1403,7 +1343,7 @@ type Group struct {
 
 func (x *Group) Reset() {
 	*x = Group{}
-	mi := &file_group_group_proto_msgTypes[19]
+	mi := &file_group_group_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1415,7 +1355,7 @@ func (x *Group) String() string {
 func (*Group) ProtoMessage() {}
 
 func (x *Group) ProtoReflect() protoreflect.Message {
-	mi := &file_group_group_proto_msgTypes[19]
+	mi := &file_group_group_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1428,7 +1368,7 @@ func (x *Group) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Group.ProtoReflect.Descriptor instead.
 func (*Group) Descriptor() ([]byte, []int) {
-	return file_group_group_proto_rawDescGZIP(), []int{19}
+	return file_group_group_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *Group) GetId() int64 {
@@ -1475,7 +1415,7 @@ type Groups struct {
 
 func (x *Groups) Reset() {
 	*x = Groups{}
-	mi := &file_group_group_proto_msgTypes[20]
+	mi := &file_group_group_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1487,7 +1427,7 @@ func (x *Groups) String() string {
 func (*Groups) ProtoMessage() {}
 
 func (x *Groups) ProtoReflect() protoreflect.Message {
-	mi := &file_group_group_proto_msgTypes[20]
+	mi := &file_group_group_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1500,7 +1440,7 @@ func (x *Groups) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Groups.ProtoReflect.Descriptor instead.
 func (*Groups) Descriptor() ([]byte, []int) {
-	return file_group_group_proto_rawDescGZIP(), []int{20}
+	return file_group_group_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Groups) GetGroups() []*Group {
@@ -1592,11 +1532,7 @@ const file_group_group_proto_rawDesc = "" +
 	"\x15PendingInviteResponse\x12f\n" +
 	"\x17pending_invite_requests\x18\x01 \x03(\v2..registry.proto.group.GetInviteRequestResponseR\x15pendingInviteRequests\",\n" +
 	"\x0fGetGroupRequest\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"\x8a\x01\n" +
-	" CreateGroupPeerMembershipRequest\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x17\n" +
-	"\apeer_id\x18\x02 \x01(\tR\x06peerId\x122\n" +
-	"\x04role\x18\x03 \x01(\x0e2\x1e.registry.proto.group.PeerRoleR\x04role\"S\n" +
+	"\bgroup_id\x18\x01 \x01(\tR\agroupId\"S\n" +
 	"\x1dGetGroupPeerMembershipRequest\x12\x19\n" +
 	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x17\n" +
 	"\apeer_id\x18\x02 \x01(\tR\x06peerId\"\xc1\x01\n" +
@@ -1634,13 +1570,12 @@ const file_group_group_proto_rawDesc = "" +
 	"\x05OWNER\x10\x00\x12\t\n" +
 	"\x05ADMIN\x10\x01\x12\n" +
 	"\n" +
-	"\x06MEMBER\x10\x022\x95\f\n" +
+	"\x06MEMBER\x10\x022\xa8\v\n" +
 	"\fGroupService\x12V\n" +
 	"\vCreateGroup\x12(.registry.proto.group.CreateGroupRequest\x1a\x1d.registry.proto.group.GroupID\x12U\n" +
 	"\x10GetGroupsForPeer\x12#.registry.proto.peer.GetPeerRequest\x1a\x1c.registry.proto.group.Groups\x12A\n" +
 	"\tGetGroups\x12\x16.google.protobuf.Empty\x1a\x1c.registry.proto.group.Groups\x12N\n" +
-	"\bGetGroup\x12%.registry.proto.group.GetGroupRequest\x1a\x1b.registry.proto.group.Group\x12k\n" +
-	"\x19CreateGroupPeerMembership\x126.registry.proto.group.CreateGroupPeerMembershipRequest\x1a\x16.google.protobuf.Empty\x12`\n" +
+	"\bGetGroup\x12%.registry.proto.group.GetGroupRequest\x1a\x1b.registry.proto.group.Group\x12`\n" +
 	"\x0eGetJoinRequest\x12 .registry.proto.group.GetJoinReq\x1a,.registry.proto.group.GetJoinRequestResponse\x12M\n" +
 	"\x11CreateJoinRequest\x12 .registry.proto.group.CreateJoin\x1a\x16.google.protobuf.Empty\x12o\n" +
 	"\x14GetAllPendingInvites\x12*.registry.proto.group.GetAllPendingRequest\x1a+.registry.proto.group.PendingInviteResponse\x12u\n" +
@@ -1665,43 +1600,42 @@ func file_group_group_proto_rawDescGZIP() []byte {
 }
 
 var file_group_group_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_group_group_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_group_group_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_group_group_proto_goTypes = []any{
-	(Action)(0),                              // 0: registry.proto.group.action
-	(JoinType)(0),                            // 1: registry.proto.group.JoinType
-	(INVITE_STATUS)(0),                       // 2: registry.proto.group.INVITE_STATUS
-	(PeerRole)(0),                            // 3: registry.proto.group.PeerRole
-	(*RespondToJoinReqRequest)(nil),          // 4: registry.proto.group.RespondToJoinReqRequest
-	(*SnapshotResponse)(nil),                 // 5: registry.proto.group.SnapshotResponse
-	(*GroupWithPeers)(nil),                   // 6: registry.proto.group.GroupWithPeers
-	(*CreateGroupRequest)(nil),               // 7: registry.proto.group.CreateGroupRequest
-	(*GetJoinReq)(nil),                       // 8: registry.proto.group.GetJoinReq
-	(*GetJoinResponse)(nil),                  // 9: registry.proto.group.GetJoinResponse
-	(*CreateJoin)(nil),                       // 10: registry.proto.group.CreateJoin
-	(*UpdateJoin)(nil),                       // 11: registry.proto.group.UpdateJoin
-	(*GetAllPendingRequest)(nil),             // 12: registry.proto.group.GetAllPendingRequest
-	(*GetGroupPendingRequest)(nil),           // 13: registry.proto.group.GetGroupPendingRequest
-	(*GetJoinRequestResponse)(nil),           // 14: registry.proto.group.GetJoinRequestResponse
-	(*GetInviteRequestResponse)(nil),         // 15: registry.proto.group.GetInviteRequestResponse
-	(*PendingJoinResponse)(nil),              // 16: registry.proto.group.PendingJoinResponse
-	(*PendingInviteResponse)(nil),            // 17: registry.proto.group.PendingInviteResponse
-	(*GetGroupRequest)(nil),                  // 18: registry.proto.group.GetGroupRequest
-	(*CreateGroupPeerMembershipRequest)(nil), // 19: registry.proto.group.CreateGroupPeerMembershipRequest
-	(*GetGroupPeerMembershipRequest)(nil),    // 20: registry.proto.group.GetGroupPeerMembershipRequest
-	(*GetGroupPeerMembershipResponse)(nil),   // 21: registry.proto.group.GetGroupPeerMembershipResponse
-	(*GroupID)(nil),                          // 22: registry.proto.group.GroupID
-	(*Group)(nil),                            // 23: registry.proto.group.Group
-	(*Groups)(nil),                           // 24: registry.proto.group.Groups
-	(*timestamppb.Timestamp)(nil),            // 25: google.protobuf.Timestamp
-	(*peer.Peer)(nil),                        // 26: registry.proto.peer.Peer
-	(*peer.GetPeerRequest)(nil),              // 27: registry.proto.peer.GetPeerRequest
-	(*emptypb.Empty)(nil),                    // 28: google.protobuf.Empty
+	(Action)(0),                            // 0: registry.proto.group.action
+	(JoinType)(0),                          // 1: registry.proto.group.JoinType
+	(INVITE_STATUS)(0),                     // 2: registry.proto.group.INVITE_STATUS
+	(PeerRole)(0),                          // 3: registry.proto.group.PeerRole
+	(*RespondToJoinReqRequest)(nil),        // 4: registry.proto.group.RespondToJoinReqRequest
+	(*SnapshotResponse)(nil),               // 5: registry.proto.group.SnapshotResponse
+	(*GroupWithPeers)(nil),                 // 6: registry.proto.group.GroupWithPeers
+	(*CreateGroupRequest)(nil),             // 7: registry.proto.group.CreateGroupRequest
+	(*GetJoinReq)(nil),                     // 8: registry.proto.group.GetJoinReq
+	(*GetJoinResponse)(nil),                // 9: registry.proto.group.GetJoinResponse
+	(*CreateJoin)(nil),                     // 10: registry.proto.group.CreateJoin
+	(*UpdateJoin)(nil),                     // 11: registry.proto.group.UpdateJoin
+	(*GetAllPendingRequest)(nil),           // 12: registry.proto.group.GetAllPendingRequest
+	(*GetGroupPendingRequest)(nil),         // 13: registry.proto.group.GetGroupPendingRequest
+	(*GetJoinRequestResponse)(nil),         // 14: registry.proto.group.GetJoinRequestResponse
+	(*GetInviteRequestResponse)(nil),       // 15: registry.proto.group.GetInviteRequestResponse
+	(*PendingJoinResponse)(nil),            // 16: registry.proto.group.PendingJoinResponse
+	(*PendingInviteResponse)(nil),          // 17: registry.proto.group.PendingInviteResponse
+	(*GetGroupRequest)(nil),                // 18: registry.proto.group.GetGroupRequest
+	(*GetGroupPeerMembershipRequest)(nil),  // 19: registry.proto.group.GetGroupPeerMembershipRequest
+	(*GetGroupPeerMembershipResponse)(nil), // 20: registry.proto.group.GetGroupPeerMembershipResponse
+	(*GroupID)(nil),                        // 21: registry.proto.group.GroupID
+	(*Group)(nil),                          // 22: registry.proto.group.Group
+	(*Groups)(nil),                         // 23: registry.proto.group.Groups
+	(*timestamppb.Timestamp)(nil),          // 24: google.protobuf.Timestamp
+	(*peer.Peer)(nil),                      // 25: registry.proto.peer.Peer
+	(*peer.GetPeerRequest)(nil),            // 26: registry.proto.peer.GetPeerRequest
+	(*emptypb.Empty)(nil),                  // 27: google.protobuf.Empty
 }
 var file_group_group_proto_depIdxs = []int32{
 	0,  // 0: registry.proto.group.RespondToJoinReqRequest.action:type_name -> registry.proto.group.action
 	6,  // 1: registry.proto.group.SnapshotResponse.groups:type_name -> registry.proto.group.GroupWithPeers
-	25, // 2: registry.proto.group.GroupWithPeers.created_at:type_name -> google.protobuf.Timestamp
-	26, // 3: registry.proto.group.GroupWithPeers.peer:type_name -> registry.proto.peer.Peer
+	24, // 2: registry.proto.group.GroupWithPeers.created_at:type_name -> google.protobuf.Timestamp
+	25, // 3: registry.proto.group.GroupWithPeers.peer:type_name -> registry.proto.peer.Peer
 	1,  // 4: registry.proto.group.GetJoinResponse.type:type_name -> registry.proto.group.JoinType
 	2,  // 5: registry.proto.group.GetJoinResponse.status:type_name -> registry.proto.group.INVITE_STATUS
 	1,  // 6: registry.proto.group.CreateJoin.type:type_name -> registry.proto.group.JoinType
@@ -1713,46 +1647,43 @@ var file_group_group_proto_depIdxs = []int32{
 	2,  // 12: registry.proto.group.GetInviteRequestResponse.status:type_name -> registry.proto.group.INVITE_STATUS
 	14, // 13: registry.proto.group.PendingJoinResponse.pending_join_requests:type_name -> registry.proto.group.GetJoinRequestResponse
 	15, // 14: registry.proto.group.PendingInviteResponse.pending_invite_requests:type_name -> registry.proto.group.GetInviteRequestResponse
-	3,  // 15: registry.proto.group.CreateGroupPeerMembershipRequest.role:type_name -> registry.proto.group.PeerRole
-	3,  // 16: registry.proto.group.GetGroupPeerMembershipResponse.role:type_name -> registry.proto.group.PeerRole
-	25, // 17: registry.proto.group.GetGroupPeerMembershipResponse.joined_at:type_name -> google.protobuf.Timestamp
-	25, // 18: registry.proto.group.Group.created_at:type_name -> google.protobuf.Timestamp
-	23, // 19: registry.proto.group.Groups.groups:type_name -> registry.proto.group.Group
-	7,  // 20: registry.proto.group.GroupService.CreateGroup:input_type -> registry.proto.group.CreateGroupRequest
-	27, // 21: registry.proto.group.GroupService.GetGroupsForPeer:input_type -> registry.proto.peer.GetPeerRequest
-	28, // 22: registry.proto.group.GroupService.GetGroups:input_type -> google.protobuf.Empty
-	18, // 23: registry.proto.group.GroupService.GetGroup:input_type -> registry.proto.group.GetGroupRequest
-	19, // 24: registry.proto.group.GroupService.CreateGroupPeerMembership:input_type -> registry.proto.group.CreateGroupPeerMembershipRequest
-	8,  // 25: registry.proto.group.GroupService.GetJoinRequest:input_type -> registry.proto.group.GetJoinReq
-	10, // 26: registry.proto.group.GroupService.CreateJoinRequest:input_type -> registry.proto.group.CreateJoin
-	12, // 27: registry.proto.group.GroupService.GetAllPendingInvites:input_type -> registry.proto.group.GetAllPendingRequest
-	13, // 28: registry.proto.group.GroupService.GetGroupPendingInvite:input_type -> registry.proto.group.GetGroupPendingRequest
-	12, // 29: registry.proto.group.GroupService.GetAllPendingJoinRequestsForOwner:input_type -> registry.proto.group.GetAllPendingRequest
-	13, // 30: registry.proto.group.GroupService.GetGroupPendingJoinRequestsForOwner:input_type -> registry.proto.group.GetGroupPendingRequest
-	12, // 31: registry.proto.group.GroupService.GetAllPendingJoinRequestsBySender:input_type -> registry.proto.group.GetAllPendingRequest
-	13, // 32: registry.proto.group.GroupService.GetGroupPendingJoinRequestsBySender:input_type -> registry.proto.group.GetGroupPendingRequest
-	27, // 33: registry.proto.group.GroupService.GetPeerSyncSnapshot:input_type -> registry.proto.peer.GetPeerRequest
-	4,  // 34: registry.proto.group.GroupService.RespondToJoinRequest:input_type -> registry.proto.group.RespondToJoinReqRequest
-	22, // 35: registry.proto.group.GroupService.CreateGroup:output_type -> registry.proto.group.GroupID
-	24, // 36: registry.proto.group.GroupService.GetGroupsForPeer:output_type -> registry.proto.group.Groups
-	24, // 37: registry.proto.group.GroupService.GetGroups:output_type -> registry.proto.group.Groups
-	23, // 38: registry.proto.group.GroupService.GetGroup:output_type -> registry.proto.group.Group
-	28, // 39: registry.proto.group.GroupService.CreateGroupPeerMembership:output_type -> google.protobuf.Empty
-	14, // 40: registry.proto.group.GroupService.GetJoinRequest:output_type -> registry.proto.group.GetJoinRequestResponse
-	28, // 41: registry.proto.group.GroupService.CreateJoinRequest:output_type -> google.protobuf.Empty
-	17, // 42: registry.proto.group.GroupService.GetAllPendingInvites:output_type -> registry.proto.group.PendingInviteResponse
-	15, // 43: registry.proto.group.GroupService.GetGroupPendingInvite:output_type -> registry.proto.group.GetInviteRequestResponse
-	16, // 44: registry.proto.group.GroupService.GetAllPendingJoinRequestsForOwner:output_type -> registry.proto.group.PendingJoinResponse
-	16, // 45: registry.proto.group.GroupService.GetGroupPendingJoinRequestsForOwner:output_type -> registry.proto.group.PendingJoinResponse
-	16, // 46: registry.proto.group.GroupService.GetAllPendingJoinRequestsBySender:output_type -> registry.proto.group.PendingJoinResponse
-	14, // 47: registry.proto.group.GroupService.GetGroupPendingJoinRequestsBySender:output_type -> registry.proto.group.GetJoinRequestResponse
-	5,  // 48: registry.proto.group.GroupService.GetPeerSyncSnapshot:output_type -> registry.proto.group.SnapshotResponse
-	28, // 49: registry.proto.group.GroupService.RespondToJoinRequest:output_type -> google.protobuf.Empty
-	35, // [35:50] is the sub-list for method output_type
-	20, // [20:35] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	3,  // 15: registry.proto.group.GetGroupPeerMembershipResponse.role:type_name -> registry.proto.group.PeerRole
+	24, // 16: registry.proto.group.GetGroupPeerMembershipResponse.joined_at:type_name -> google.protobuf.Timestamp
+	24, // 17: registry.proto.group.Group.created_at:type_name -> google.protobuf.Timestamp
+	22, // 18: registry.proto.group.Groups.groups:type_name -> registry.proto.group.Group
+	7,  // 19: registry.proto.group.GroupService.CreateGroup:input_type -> registry.proto.group.CreateGroupRequest
+	26, // 20: registry.proto.group.GroupService.GetGroupsForPeer:input_type -> registry.proto.peer.GetPeerRequest
+	27, // 21: registry.proto.group.GroupService.GetGroups:input_type -> google.protobuf.Empty
+	18, // 22: registry.proto.group.GroupService.GetGroup:input_type -> registry.proto.group.GetGroupRequest
+	8,  // 23: registry.proto.group.GroupService.GetJoinRequest:input_type -> registry.proto.group.GetJoinReq
+	10, // 24: registry.proto.group.GroupService.CreateJoinRequest:input_type -> registry.proto.group.CreateJoin
+	12, // 25: registry.proto.group.GroupService.GetAllPendingInvites:input_type -> registry.proto.group.GetAllPendingRequest
+	13, // 26: registry.proto.group.GroupService.GetGroupPendingInvite:input_type -> registry.proto.group.GetGroupPendingRequest
+	12, // 27: registry.proto.group.GroupService.GetAllPendingJoinRequestsForOwner:input_type -> registry.proto.group.GetAllPendingRequest
+	13, // 28: registry.proto.group.GroupService.GetGroupPendingJoinRequestsForOwner:input_type -> registry.proto.group.GetGroupPendingRequest
+	12, // 29: registry.proto.group.GroupService.GetAllPendingJoinRequestsBySender:input_type -> registry.proto.group.GetAllPendingRequest
+	13, // 30: registry.proto.group.GroupService.GetGroupPendingJoinRequestsBySender:input_type -> registry.proto.group.GetGroupPendingRequest
+	26, // 31: registry.proto.group.GroupService.GetPeerSyncSnapshot:input_type -> registry.proto.peer.GetPeerRequest
+	4,  // 32: registry.proto.group.GroupService.RespondToJoinRequest:input_type -> registry.proto.group.RespondToJoinReqRequest
+	21, // 33: registry.proto.group.GroupService.CreateGroup:output_type -> registry.proto.group.GroupID
+	23, // 34: registry.proto.group.GroupService.GetGroupsForPeer:output_type -> registry.proto.group.Groups
+	23, // 35: registry.proto.group.GroupService.GetGroups:output_type -> registry.proto.group.Groups
+	22, // 36: registry.proto.group.GroupService.GetGroup:output_type -> registry.proto.group.Group
+	14, // 37: registry.proto.group.GroupService.GetJoinRequest:output_type -> registry.proto.group.GetJoinRequestResponse
+	27, // 38: registry.proto.group.GroupService.CreateJoinRequest:output_type -> google.protobuf.Empty
+	17, // 39: registry.proto.group.GroupService.GetAllPendingInvites:output_type -> registry.proto.group.PendingInviteResponse
+	15, // 40: registry.proto.group.GroupService.GetGroupPendingInvite:output_type -> registry.proto.group.GetInviteRequestResponse
+	16, // 41: registry.proto.group.GroupService.GetAllPendingJoinRequestsForOwner:output_type -> registry.proto.group.PendingJoinResponse
+	16, // 42: registry.proto.group.GroupService.GetGroupPendingJoinRequestsForOwner:output_type -> registry.proto.group.PendingJoinResponse
+	16, // 43: registry.proto.group.GroupService.GetAllPendingJoinRequestsBySender:output_type -> registry.proto.group.PendingJoinResponse
+	14, // 44: registry.proto.group.GroupService.GetGroupPendingJoinRequestsBySender:output_type -> registry.proto.group.GetJoinRequestResponse
+	5,  // 45: registry.proto.group.GroupService.GetPeerSyncSnapshot:output_type -> registry.proto.group.SnapshotResponse
+	27, // 46: registry.proto.group.GroupService.RespondToJoinRequest:output_type -> google.protobuf.Empty
+	33, // [33:47] is the sub-list for method output_type
+	19, // [19:33] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_group_group_proto_init() }
@@ -1766,7 +1697,7 @@ func file_group_group_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_group_group_proto_rawDesc), len(file_group_group_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   21,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

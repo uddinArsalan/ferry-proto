@@ -17,7 +17,7 @@ service GroupService {
 
   rpc GetGroup(GetGroupRequest) returns (Group);
 
-  rpc CreateGroupPeerMembership(CreateGroupPeerMembershipRequest) returns (google.protobuf.Empty);
+  // rpc CreateGroupPeerMembership(CreateGroupPeerMembershipRequest) returns (google.protobuf.Empty);
 
   // rpc GetGroupPeerMembership(GetGroupPeerMembershipRequest) returns (GetGroupPeerMembershipResponse);
 
@@ -170,11 +170,11 @@ enum PeerRole {
   MEMBER = 2;
 }
 
-message CreateGroupPeerMembershipRequest {
-  string group_id = 1; // represent local peer and group ids
-  string peer_id = 2;
-  PeerRole role = 3;
-}
+// message CreateGroupPeerMembershipRequest {
+//   string group_id = 1; // represent local peer and group ids
+//   string peer_id = 2;
+//   PeerRole role = 3;
+// }
 
 message GetGroupPeerMembershipRequest {
   string group_id = 1; // represent local peer and group ids

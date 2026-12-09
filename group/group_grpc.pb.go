@@ -25,7 +25,6 @@ const (
 	GroupService_GetGroupsForPeer_FullMethodName                    = "/registry.proto.group.GroupService/GetGroupsForPeer"
 	GroupService_GetGroups_FullMethodName                           = "/registry.proto.group.GroupService/GetGroups"
 	GroupService_GetGroup_FullMethodName                            = "/registry.proto.group.GroupService/GetGroup"
-	GroupService_CreateGroupPeerMembership_FullMethodName           = "/registry.proto.group.GroupService/CreateGroupPeerMembership"
 	GroupService_GetJoinRequest_FullMethodName                      = "/registry.proto.group.GroupService/GetJoinRequest"
 	GroupService_CreateJoinRequest_FullMethodName                   = "/registry.proto.group.GroupService/CreateJoinRequest"
 	GroupService_GetAllPendingInvites_FullMethodName                = "/registry.proto.group.GroupService/GetAllPendingInvites"
@@ -46,7 +45,6 @@ type GroupServiceClient interface {
 	GetGroupsForPeer(ctx context.Context, in *peer.GetPeerRequest, opts ...grpc.CallOption) (*Groups, error)
 	GetGroups(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*Groups, error)
 	GetGroup(ctx context.Context, in *GetGroupRequest, opts ...grpc.CallOption) (*Group, error)
-	CreateGroupPeerMembership(ctx context.Context, in *CreateGroupPeerMembershipRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetJoinRequest(ctx context.Context, in *GetJoinReq, opts ...grpc.CallOption) (*GetJoinRequestResponse, error)
 	CreateJoinRequest(ctx context.Context, in *CreateJoin, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Invitations received by a peer
@@ -107,16 +105,6 @@ func (c *groupServiceClient) GetGroup(ctx context.Context, in *GetGroupRequest, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Group)
 	err := c.cc.Invoke(ctx, GroupService_GetGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *groupServiceClient) CreateGroupPeerMembership(ctx context.Context, in *CreateGroupPeerMembershipRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, GroupService_CreateGroupPeerMembership_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -231,7 +219,6 @@ type GroupServiceServer interface {
 	GetGroupsForPeer(context.Context, *peer.GetPeerRequest) (*Groups, error)
 	GetGroups(context.Context, *emptypb.Empty) (*Groups, error)
 	GetGroup(context.Context, *GetGroupRequest) (*Group, error)
-	CreateGroupPeerMembership(context.Context, *CreateGroupPeerMembershipRequest) (*emptypb.Empty, error)
 	GetJoinRequest(context.Context, *GetJoinReq) (*GetJoinRequestResponse, error)
 	CreateJoinRequest(context.Context, *CreateJoin) (*emptypb.Empty, error)
 	// Invitations received by a peer
@@ -269,9 +256,6 @@ func (UnimplementedGroupServiceServer) GetGroups(context.Context, *emptypb.Empty
 }
 func (UnimplementedGroupServiceServer) GetGroup(context.Context, *GetGroupRequest) (*Group, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGroup not implemented")
-}
-func (UnimplementedGroupServiceServer) CreateGroupPeerMembership(context.Context, *CreateGroupPeerMembershipRequest) (*emptypb.Empty, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateGroupPeerMembership not implemented")
 }
 func (UnimplementedGroupServiceServer) GetJoinRequest(context.Context, *GetJoinReq) (*GetJoinRequestResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetJoinRequest not implemented")
@@ -392,24 +376,6 @@ func _GroupService_GetGroup_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GroupServiceServer).GetGroup(ctx, req.(*GetGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _GroupService_CreateGroupPeerMembership_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateGroupPeerMembershipRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GroupServiceServer).CreateGroupPeerMembership(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: GroupService_CreateGroupPeerMembership_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GroupServiceServer).CreateGroupPeerMembership(ctx, req.(*CreateGroupPeerMembershipRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -616,10 +582,6 @@ var GroupService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGroup",
 			Handler:    _GroupService_GetGroup_Handler,
-		},
-		{
-			MethodName: "CreateGroupPeerMembership",
-			Handler:    _GroupService_CreateGroupPeerMembership_Handler,
 		},
 		{
 			MethodName: "GetJoinRequest",
