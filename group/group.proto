@@ -78,6 +78,7 @@ message GroupWithPeers {
 message CreateGroupRequest {
   string group_id = 1;
   string name = 2;
+  string peer_id = 3;
 }
 
 enum JoinType {
